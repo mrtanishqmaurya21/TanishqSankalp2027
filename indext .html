@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TANISHQ | The Ultimate Resolve</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100;300;400;700;900&family=Instrument+Serif:italic&display=swap');
+        
+        :root {
+            --bg: #000000;
+            --card-bg: rgba(10, 10, 10, 0.7);
+            --accent-red: #ff3e3e;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none; /* कस्टम कर्सर के लिए */
+        }
+
+        .serif-font {
+            font-family: 'Instrument Serif', serif;
+        }
+
+        /* कर्सर स्पॉटलाइट */
+        #cursor-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 62, 62, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s, height 0.3s;
+        }
+
+        #custom-cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            mix-blend-mode: difference;
+            transition: transform 0.1s ease;
+        }
+
+        /* एनिमेटेड ग्रिड और पार्टिकल्स */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black, transparent 80%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* TANISHQ Text Animation */
+        .premium-name {
+            background: linear-gradient(to bottom, #fff 30%, rgba(255,255,255,0.4));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.05em;
+        }
+
+        .shimmer-name {
+            background: linear-gradient(90deg, #555, #fff, #555);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shimmer 5s infinite linear;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+
+        /* Card Transitions */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px) scale(0.95);
+            filter: blur(10px);
+            transition: all 1.2s cubic-bezier(0.2, 1, 0.3, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: border-color 0.4s, transform 0.4s;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-5px);
+        }
+
+        /* Hero Background Text */
+        .hero-bg-text {
+            position: absolute;
+            font-size: 25vw;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.015);
+            white-space: nowrap;
+            z-index: -1;
+            user-select: none;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .scroll-indicator {
+            width: 1px;
+            height: 100px;
+            background: linear-gradient(to bottom, white, transparent);
+            animation: grow 2s infinite ease-in-out;
+        }
+
+        @keyframes grow {
+            0%, 100% { height: 0; transform-origin: top; }
+            50% { height: 80px; transform-origin: top; }
+        }
+    </style>
+</head>
+<body class="selection:bg-red-500 selection:text-white">
+
+    <div id="custom-cursor"></div>
+    <div id="cursor-glow"></div>
+    <div class="bg-overlay"></div>
+
+    <!-- नेविगेशन -->
+    <nav class="fixed top-0 left-0 w-full p-8 z-50 flex justify-between items-center">
+        <div class="text-lg font-black tracking-tighter uppercase shimmer-name">
+            TANISHQ
+        </div>
+        <div class="hidden md:flex gap-8 text-[10px] uppercase tracking-[0.4em] font-medium opacity-40">
+            <span>Sankalp 2026</span>
+            <span>Unbreakable Will</span>
+        </div>
+    </nav>
+
+    <main class="relative z-10">
+        
+        <!-- हीरो सेक्शन -->
+        <section class="min-h-screen flex flex-col justify-center items-center text-center px-6 relative overflow-hidden">
+            <div class="hero-bg-text">TANISHQ</div>
+            
+            <div class="reveal">
+                <span class="inline-block px-4 py-1 rounded-full border border-white/10 bg-white/5 text-[10px] font-bold uppercase tracking-[0.3em] text-red-500 mb-8">
+                    The Manifesto
+                </span>
+                
+                <h1 class="text-7xl md:text-[10rem] font-black leading-[0.8] tracking-tighter mb-12 premium-name">
+                    MERA <br/> <span class="serif-font italic font-light">Sankalp.</span>
+                </h1>
+                
+                <p class="text-gray-400 text-lg md:text-2xl max-w-2xl mx-auto font-light leading-relaxed mb-16">
+                    Mitti ki khushbu aur lohe ki thandak ke beech, <br/> maine apna vajood chuna hai.
+                </p>
+
+                <div class="scroll-indicator mx-auto"></div>
+            </div>
+        </section>
+
+        <!-- कंटेंट सेक्शन -->
+        <section class="max-w-5xl mx-auto px-6 py-40 space-y-40">
+
+            <!-- Card 01 -->
+            <div class="reveal group">
+                <div class="glass-card rounded-[3rem] p-10 md:p-20 relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-red-500/5 rounded-full blur-[100px] group-hover:bg-red-500/10 transition-all"></div>
+                    
+                    <div class="relative flex flex-col md:flex-row gap-12 items-start">
+                        <div class="text-[5rem] font-black text-white/5 leading-none select-none">01</div>
+                        <div class="flex-grow">
+                            <h2 class="text-4xl md:text-6xl font-bold mb-8 italic serif-font text-red-500">Ekant Ka Darshan</h2>
+                            <div class="space-y-6">
+                                <p class="text-white text-2xl md:text-3xl font-bold tracking-tight leading-snug">
+                                    "Bheed shor karti hai."
+                                </p>
+                                <p class="text-gray-400 text-xl font-light leading-relaxed">
+                                    Mera astitva maun rehkar darshan aur logic ki gehrai naapne ke liye hai.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                            <i data-lucide="eye" class="w-12 h-12 text-red-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 02 -->
+            <div class="reveal group">
+                <div class="glass-card rounded-[3rem] p-10 md:p-20 relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-orange-500/5 rounded-full blur-[100px] group-hover:bg-orange-500/10 transition-all"></div>
+                    
+                    <div class="relative flex flex-col md:flex-row gap-12 items-start">
+                        <div class="text-[5rem] font-black text-white/5 leading-none select-none">02</div>
+                        <div class="flex-grow">
+                            <h2 class="text-4xl md:text-6xl font-bold mb-8 italic serif-font text-orange-500">Mitti Meri Tapasya</h2>
+                            <div class="space-y-6">
+                                <p class="text-white text-2xl md:text-3xl font-bold tracking-tight leading-snug">
+                                    "Khet ki thakan bojh nahi."
+                                </p>
+                                <p class="text-gray-400 text-xl font-light leading-relaxed">
+                                    Yeh mujhe aam logon se alag aur lohe sa kathor banane ki tapasya hai.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                            <i data-lucide="flame" class="w-12 h-12 text-orange-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 03 -->
+            <div class="reveal group">
+                <div class="glass-card rounded-[3rem] p-10 md:p-20 relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-blue-500/5 rounded-full blur-[100px] group-hover:bg-blue-500/10 transition-all"></div>
+                    
+                    <div class="relative flex flex-col md:flex-row gap-12 items-start">
+                        <div class="text-[5rem] font-black text-white/5 leading-none select-none">03</div>
+                        <div class="flex-grow">
+                            <h2 class="text-4xl md:text-6xl font-bold mb-8 italic serif-font text-blue-500">Upeksha Ka Hathiyar</h2>
+                            <div class="space-y-6">
+                                <p class="text-white text-2xl md:text-3xl font-bold tracking-tight leading-snug">
+                                    "Muh modne wale kabil nahi."
+                                </p>
+                                <p class="text-gray-400 text-xl font-light leading-relaxed">
+                                    Mera akelepan hi mera sabse khatarnak hathiyar hai.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                            <i data-lucide="shield" class="w-12 h-12 text-blue-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 04 -->
+            <div class="reveal group">
+                <div class="glass-card rounded-[3rem] p-10 md:p-20 relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-emerald-500/5 rounded-full blur-[100px] group-hover:bg-emerald-500/10 transition-all"></div>
+                    
+                    <div class="relative flex flex-col md:flex-row gap-12 items-start">
+                        <div class="text-[5rem] font-black text-white/5 leading-none select-none">04</div>
+                        <div class="flex-grow">
+                            <h2 class="text-4xl md:text-6xl font-bold mb-8 italic serif-font text-emerald-500">Mukti Ka Auzaar</h2>
+                            <div class="space-y-6">
+                                <p class="text-white text-2xl md:text-3xl font-bold tracking-tight leading-snug">
+                                    "Padhai degree nahi, azaadi hai."
+                                </p>
+                                <p class="text-gray-400 text-xl font-light leading-relaxed">
+                                    Yeh halaat ki zanjeerein todkar apni azaadi khud chheen lene ka naksha hai.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                            <i data-lucide="unlock" class="w-12 h-12 text-emerald-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 05 -->
+            <div class="reveal group">
+                <div class="glass-card rounded-[3rem] p-10 md:p-20 relative overflow-hidden">
+                    <div class="absolute -top-20 -right-20 w-64 h-64 bg-purple-500/5 rounded-full blur-[100px] group-hover:bg-purple-500/10 transition-all"></div>
+                    
+                    <div class="relative flex flex-col md:flex-row gap-12 items-start">
+                        <div class="text-[5rem] font-black text-white/5 leading-none select-none">05</div>
+                        <div class="flex-grow">
+                            <h2 class="text-4xl md:text-6xl font-bold mb-8 italic serif-font text-purple-500">Yatharth Par Prahaar</h2>
+                            <div class="space-y-6">
+                                <p class="text-white text-2xl md:text-3xl font-bold tracking-tight leading-snug">
+                                    "Main bechara nahi hoon."
+                                </p>
+                                <p class="text-gray-400 text-xl font-light leading-relaxed">
+                                    Sthiti jaisi hai, use nanga sach maankar main apna rasta khud cheerunga.
+                                </p>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                            <i data-lucide="zap" class="w-12 h-12 text-purple-500"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- सिग्नेचर -->
+        <section class="py-60 text-center relative px-6">
+            <div class="reveal">
+                <h2 class="text-5xl md:text-9xl font-black tracking-tighter shimmer-name mb-8">STAY HARD.</h2>
+                <div class="w-24 h-1 bg-red-500 mx-auto rounded-full mb-12"></div>
+                <p class="text-sm uppercase tracking-[0.8em] text-gray-600 mb-4">Unyielding Power</p>
+                <h3 class="text-4xl font-bold tracking-tighter premium-name">TANISHQ</h3>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="p-12 border-t border-white/5 text-center text-gray-700 text-[10px] tracking-[0.5em] uppercase relative z-10">
+        © 2026 Tanishq | The Sankalp Manifesto | Created for Shock Value
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // कर्सर लॉजिक
+        const glow = document.getElementById('cursor-glow');
+        const cursor = document.getElementById('custom-cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        // स्क्रॉल रिवील लॉजिक
+        const reveals = document.querySelectorAll('.reveal');
+        const handleScroll = () => {
+            reveals.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 50) {
+                    el.classList.add('active');
+                } else {
+                    el.classList.remove('active'); // आउट होने पर फिर से एनीमेशन के लिए
+                }
+            });
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        window.addEventListener('load', handleScroll);
+
+        // कर्सर इंटरैक्शन (Links/Cards पर बड़ा होना)
+        const cards = document.querySelectorAll('.glass-card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                cursor.style.transform = 'scale(6)';
+                cursor.style.background = 'rgba(255,255,255,0.1)';
+                cursor.style.border = '1px solid white';
+                glow.style.width = '800px';
+                glow.style.height = '800px';
+            });
+            card.addEventListener('mouseleave', () => {
+                cursor.style.transform = 'scale(1)';
+                cursor.style.background = 'white';
+                cursor.style.border = 'none';
+                glow.style.width = '600px';
+                glow.style.height = '600px';
+            });
+        });
+    </script>
+</body>
+</html>
+
